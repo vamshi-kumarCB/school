@@ -22,7 +22,7 @@ export class LoginComponent {
 
     login(){
       this.authService.doLogin(this.loginForm.value).subscribe(
-        (data:any)=>{
+        (data)=>{
           alert("Login sucessfully😊😊");
           this.router.navigateByUrl("/dashboard");
           sessionStorage.setItem("token",data.token);
