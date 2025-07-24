@@ -5,8 +5,8 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { AuthGuard } from './services/guards/auth.guard';
 
 const routes: Routes = [
-{path:'login', component:LoginComponent,canActivate:[AuthGuard]},
-{path:'dashboard', component:DashboardComponent},
+{path:'login', component:LoginComponent},
+{path:'dashboard', component:DashboardComponent,canActivate:[AuthGuard]},
 
 
 ];
