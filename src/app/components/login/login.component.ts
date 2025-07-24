@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -6,5 +9,32 @@ import { Component } from '@angular/core';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+
+
+
+  constructor(private authService:AuthService, private router:Router){}
+
+    public loginForm:FormGroup= new FormGroup({
+      email: new FormControl(),
+      password: new FormControl()
+
+    });
+
+    login(){
+      this.authService.doLogin(this.loginForm.value).subscribe(
+        (data:any)=>{
+          alert("Login sucessfully😊😊");
+          this.router.navigateByUrl("/dashboard");
+          sessionStorage.setItem("token",data.token);
+         
+         
+
+        },(error:any)=>{
+          alert("Internal Server Error")
+        }
+      )
+    }
+
+   
 
 }
