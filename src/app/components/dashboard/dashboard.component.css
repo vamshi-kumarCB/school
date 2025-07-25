@@ -1,0 +1,28 @@
+.parent{
+
+    height: 100vh;
+    width: 100vw;
+}
+
+.left{
+    height: 690px;
+    width: 20%;
+    background-color: rgb(89, 179, 212);
+    border: 10px solid rgb(246, 244, 244);
+    padding: 20px;
+    color: whitesmoke;
+    
+}
+
+.right{
+    height: 100%;
+    width: 80%;
+    background-color: rgb(241, 216, 102);
+    border: 8px solid rgb(246, 244, 244);
+}
+.btn-danger{
+    width: 150px;
+    height: 50px;
+    
+
+}

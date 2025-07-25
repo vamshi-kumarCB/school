@@ -1,3 +1,17 @@
-<p>dashboard works!</p>
+<div class="parent flex-center">
+    <div class="left">
+        <h2 routerLink="/dashboard">Dashboard</h2>
+        <h2 routerLink="/dashboard/create-student">Create Students</h2>
+        <h2 routerLink="/dashboard/all-students">All Students</h2>
 
-<button (click)="logout()">Logout</button>
+        <button (click)="logout()" class="btn btn-danger">Logout</button>
+
+    </div>
+    <div class="right">
+        <router-outlet></router-outlet>
+
+    </div>
+
+</div>
+
+
