@@ -1,6 +1,8 @@
 html,body{
     margin: 0;
     padding: 0;
+    background-color: rgb(241, 216, 102);
+    border-right: 8px solid rgb(246, 244, 244);
     
 }
 
