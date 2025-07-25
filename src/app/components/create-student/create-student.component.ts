@@ -41,6 +41,9 @@ export class CreateStudentComponent {
     )
 
    }
+   delete(id:number){
+    this.educationFormArray.removeAt(id);
+   }
 
   create(){
     console.log(this.studentForm.value);
