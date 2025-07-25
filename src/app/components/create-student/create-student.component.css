@@ -19,7 +19,7 @@ button[type="submit"]{
     padding: 1%;
     margin-top: 1%;
 }
-.btn-info{
+.btn-info,.btn-danger{
     margin-top: 1%;
 }
 
