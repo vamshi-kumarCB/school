@@ -26,6 +26,14 @@ export class CreateStudentComponent {
 
     education:new FormArray([]),
 
+    company:new FormGroup({
+      name: new FormControl(),
+      location:new FormControl(),
+      package: new FormControl(),
+      offerDate: new FormControl(),
+    }),
+    type:new FormControl(),
+
   });
 
    get educationFormArray(){
@@ -44,6 +52,29 @@ export class CreateStudentComponent {
    delete(id:number){
     this.educationFormArray.removeAt(id);
    }
+
+    constructor(){
+    this.studentForm.get('type')?.valueChanges.subscribe(
+      (data:any)=>{
+        console.log(data);
+        if(data==true){
+          this.studentForm.addControl('socialmedia',new FormControl);
+          this.studentForm.addControl('office',new FormControl);
+          this.studentForm.removeControl('referralName');
+
+        }else{
+          this.studentForm.addControl('referralName', new FormControl);
+          this.studentForm.removeControl('socialmedia');
+          this.studentForm.removeControl('office');
+
+
+        }
+
+      },(error:any)=>{
+        alert("Unable to get data")
+      }
+    )
+  }
 
   create(){
     console.log(this.studentForm.value);

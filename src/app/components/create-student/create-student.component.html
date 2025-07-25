@@ -97,6 +97,7 @@
         />
       </div>
     </div>
+    <h3>Add Education Qualification</h3>
     <button class="btn btn-info" (click)="addEducation()">Add Education</button
     ><br />
     <div formArrayName="education">
@@ -134,6 +135,101 @@
         </div>
       </div>
     </div>
+     <div class="company">
+      <label>Company :</label>
+    </div>
+
+    <div class="form-row" formGroupName="company">
+      <div class="form-group col-md-6">
+        <label>Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="inputName"
+          formControlName="name"
+        />
+      </div>
+      <div class="form-group col-md-6">
+        <label>Location</label>
+        <input
+          type="text"
+          class="form-control"
+          id="inputLocation"
+          formControlName="location"
+        />
+      </div>
+      <div class="form-group col-md-6">
+        <label>Package</label>
+        <input
+          type="number"
+          class="form-control"
+          id="inputPackage"
+          formControlName="package"
+        />
+      </div>
+      <div class="form-group col-md-6">
+        <label>Offer Date</label>
+        <input
+          type="date"
+          class="form-control"
+          id="inputName"
+          formControlName="offerDate"
+        />
+      </div>
+
+      </div>
+       <div class="form-row1">
+        <label>Source Type :</label><br />
+        <input
+          class="radio"
+          type="radio"
+          name="type"
+          [value]="true"
+          formControlName="type"
+        />
+        <label class="form-check-label">Direct</label>
+        <input
+          class="radio"
+          type="radio"
+          name="type"
+          [value]="false"
+          formControlName="type"
+        />
+        <label class="form-check-label">Referal</label>
+      </div>
+      <div class="form-row1">
+        <div *ngIf="studentForm.get('type')?.value==true">
+        <input
+          class="radio"
+          type="radio"
+          name="direct"
+          formControlName="socialmedia"
+        />
+        <label class="form-check-label">Social Media</label>
+        </div>
+        <div *ngIf="studentForm.get('type')?.value==true">
+        <input
+          class="radio"
+          type="radio"
+          name="direct"
+          formControlName="office"
+        />
+        <label class="form-check-label">Office</label>
+        </div>
+      </div>
+      <div class="form-group col-md-3" *ngIf="studentForm.get('type')?.value==false">
+        <label>Referal Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="inputReferalName"
+          formControlName="referralName"
+        />
+      </div>
+      
+
+
+
 
     <button type="submit" class="btn btn-success" (click)="create()">
       Create Student
