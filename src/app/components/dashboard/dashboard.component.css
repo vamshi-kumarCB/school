@@ -5,12 +5,16 @@
 }
 
 .left{
-    height: 690px;
+    height: 100%;
     width: 20%;
     background-color: rgb(89, 179, 212);
     border: 10px solid rgb(246, 244, 244);
     padding: 20px;
     color: whitesmoke;
+    position: fixed;
+    overflow: auto;
+    left: 0%;
+    bottom: 0%;
     
 }
 
@@ -18,7 +22,11 @@
     height: 100%;
     width: 80%;
     background-color: rgb(241, 216, 102);
-    border: 8px solid rgb(246, 244, 244);
+    border-right: 8px solid rgb(246, 244, 244);
+    border-top: 8px solid rgb(246, 244, 244);
+    position: fixed;
+    left: 20%;
+    overflow: auto;
 }
 .btn-danger{
     width: 150px;

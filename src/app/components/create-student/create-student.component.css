@@ -1,0 +1,55 @@
+.parent{
+    height: 100%;
+    width: 100%;
+    padding: 1%;
+    font-weight: 500;
+}
+.form-row{
+    height: 50%;
+    width: 50%;
+}
+.address{
+    font-weight: 700;
+    margin-top: 1%;
+}
+
+button{
+    width: 20%;
+    height: 60%;
+    padding: 1%;
+    margin-top: 1%;
+}
+
+.radio{
+    width: 15%;
+    margin-top: 2%;
+    margin-left: 3%;
+    display: inline-block;
+
+}
+input[type='radio']:after {
+        width: 16px;
+        height: 16px; 
+        border-radius: 15px;
+        top: -4px;
+        left: 14px;
+        position: relative;
+        content: '';
+        display: inline-block;
+        visibility: visible;
+        border: 2px solid black;
+    }
+
+    input[type='radio']:checked:after {
+        width: 16px;
+        height: 16px;
+        border-radius: 15px;
+        top: -4px;
+        left: 14px;
+        position: relative;
+        background-color: #ffa500;
+        content: '';
+        display: inline-block;
+        visibility: visible;
+        border: 2px solid black;
+    }

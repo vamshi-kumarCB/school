@@ -1,17 +1,12 @@
 <div class="parent flex-center">
-    <div class="left">
-        <h2 routerLink="/dashboard">Dashboard</h2>
-        <h2 routerLink="/dashboard/create-student">Create Students</h2>
-        <h2 routerLink="/dashboard/all-students">All Students</h2>
+  <div class="left">
+    <h2 routerLink="/dashboard">Dashboard</h2>
+    <h2 routerLink="/dashboard/create-student">Create Students</h2>
+    <h2 routerLink="/dashboard/all-students">All Students</h2>
 
-        <button (click)="logout()" class="btn btn-danger">Logout</button>
-
-    </div>
-    <div class="right">
-        <router-outlet></router-outlet>
-
-    </div>
-
+    <button (click)="logout()" class="btn btn-danger">Logout</button>
+  </div>
+  <div class="right">
+    <router-outlet></router-outlet>
+  </div>
 </div>
-
-

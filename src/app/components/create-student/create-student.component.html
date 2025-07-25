@@ -1,1 +1,75 @@
-<p>create-student works!</p>
+<div class="parent">
+  <h1>Create Student Details</h1>
+  <form>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label>Name</label>
+        <input type="text" class="form-control" />
+      </div>
+      <div class="form-row">
+        <label for="">Gender:</label><br />
+        <input
+          class="radio"
+          type="radio"
+          name="gender"
+          id="male"
+          value="male"
+        />
+        <label class="form-check-label">Male</label>
+        <input
+          class="radio"
+          type="radio"
+          name="gender"
+          id="female"
+          value="female"
+        />
+        <label class="form-check-label">Female</label>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="inputEmail4">Email</label>
+        <input type="email" class="form-control" id="inputEmail4" />
+      </div>
+      <div class="form-group col-md-6">
+        <label>Mobile</label>
+        <input type="number" class="form-control" />
+      </div>
+      <div class="form-group col-md-6">
+        <label>Year of Batch</label>
+        <input type="date" class="form-control" />
+      </div>
+    </div>
+    <div class="address">
+      <label>Address :</label>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label>Mandal</label>
+        <input type="text" class="form-control" id="inputMandal" />
+      </div>
+      <div class="form-group col-md-6">
+        <label for="inputCity">City</label>
+        <input type="text" class="form-control" id="inputCity" />
+      </div>
+      <div class="form-group col-md-6">
+        <label for="inputDistrict">District</label>
+        <input type="text" class="form-control" id="inputDistrict" />
+      </div>
+      <div class="form-group col-md-4">
+        <label for="inputState">State</label>
+        <select id="inputState" class="form-control">
+          <option selected>Choose State</option>
+          <option>Andhra Pradesh</option>
+          <option>Karnataka</option>
+          <option>Telangana</option>
+          <option>Tamilnadu</option>
+        </select>
+      </div>
+      <div class="form-group col-md-2">
+        <label for="inputZip">Pincode</label>
+        <input type="number" class="form-control" id="inputZip" />
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Student</button>
+  </form>
+</div>
