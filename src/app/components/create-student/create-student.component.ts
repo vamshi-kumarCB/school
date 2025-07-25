@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Form, FormArray, FormControl, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-create-student',
@@ -22,9 +22,25 @@ export class CreateStudentComponent {
       district:new FormControl(),
       state:new FormControl(),
       pincode:new FormControl(),
-    })
+    }),
+
+    education:new FormArray([]),
 
   });
+
+   get educationFormArray(){
+    return this.studentForm.get('education') as FormArray;
+   }
+   addEducation(){
+    this.educationFormArray.push(
+      new FormGroup({
+        qualification: new FormControl(),
+        year: new FormControl(),
+        percentage:new FormControl(),
+      }),
+    )
+
+   }
 
   create(){
     console.log(this.studentForm.value);

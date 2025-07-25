@@ -4,7 +4,7 @@
     <div class="form-row">
       <div class="form-group col-md-6">
         <label>Name</label>
-        <input type="text" class="form-control"  formControlName="name"/>
+        <input type="text" class="form-control" formControlName="name" />
       </div>
       <div class="form-row">
         <label for="">Gender:</label><br />
@@ -29,15 +29,20 @@
       </div>
       <div class="form-group col-md-6">
         <label for="inputEmail4">Email</label>
-        <input type="email" class="form-control" id="inputEmail4" formControlName="email"/>
+        <input
+          type="email"
+          class="form-control"
+          id="inputEmail4"
+          formControlName="email"
+        />
       </div>
       <div class="form-group col-md-6">
         <label>Mobile</label>
-        <input type="number" class="form-control" formControlName="mobile"/>
+        <input type="number" class="form-control" formControlName="mobile" />
       </div>
       <div class="form-group col-md-6">
         <label>Year of Batch</label>
-        <input type="date" class="form-control" formControlName="batch"/>
+        <input type="date" class="form-control" formControlName="batch" />
       </div>
     </div>
     <div class="address">
@@ -47,15 +52,30 @@
     <div class="form-row" formGroupName="address">
       <div class="form-group col-md-6">
         <label>Mandal</label>
-        <input type="text" class="form-control" id="inputMandal" formControlName="mandal" />
+        <input
+          type="text"
+          class="form-control"
+          id="inputMandal"
+          formControlName="mandal"
+        />
       </div>
       <div class="form-group col-md-6">
         <label for="inputCity">City</label>
-        <input type="text" class="form-control" id="inputCity" formControlName="city"/>
+        <input
+          type="text"
+          class="form-control"
+          id="inputCity"
+          formControlName="city"
+        />
       </div>
       <div class="form-group col-md-6">
         <label for="inputDistrict">District</label>
-        <input type="text" class="form-control" id="inputDistrict" formControlName="district"/>
+        <input
+          type="text"
+          class="form-control"
+          id="inputDistrict"
+          formControlName="district"
+        />
       </div>
       <div class="form-group col-md-4">
         <label for="inputState">State</label>
@@ -69,9 +89,53 @@
       </div>
       <div class="form-group col-md-2">
         <label for="inputZip">Pincode</label>
-        <input type="number" class="form-control" id="inputZip" formControlName="pincode"/>
+        <input
+          type="number"
+          class="form-control"
+          id="inputZip"
+          formControlName="pincode"
+        />
       </div>
     </div>
-    <button type="submit" class="btn btn-primary" (click)="create()">Create Student</button>
+    <button class="btn btn-info" (click)="addEducation()">Add Education</button
+    ><br />
+    <div formArrayName="education">
+      <div *ngFor="let education of educationFormArray.controls; let i = index">
+        <div formGroupName="{{ i }}">
+          <h3>Qualification- {{ i + 1 }}</h3>
+          <div class="form-group col-md-3">
+            <label for="inputqualification">Qualification</label>
+            <input
+              type="text"
+              class="form-control"
+              id="inputqualification"
+              formControlName="qualification"
+            />
+          </div>
+          <div class="form-group col-md-3">
+            <label for="inputyear">Year</label>
+            <input
+              type="number"
+              class="form-control"
+              id="inputyear"
+              formControlName="year"
+            />
+          </div>
+          <div class="form-group col-md-3">
+            <label for="inputpercentage">Percentage</label>
+            <input
+              type="number"
+              class="form-control"
+              id="inputpercentage"
+              formControlName="percentage"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success" (click)="create()">
+      Create Student
+    </button>
   </form>
 </div>
