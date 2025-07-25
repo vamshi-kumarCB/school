@@ -8,13 +8,17 @@ import { LoginComponent } from './components/login/login.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { TokenInterceptor } from './services/interceptors/token.interceptor';
+import { CreateStudentComponent } from './components/create-student/create-student.component';
+import { AllStudentsComponent } from './components/all-students/all-students.component';
 
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
-    DashboardComponent 
+    DashboardComponent,
+    CreateStudentComponent,
+    AllStudentsComponent 
   ],
   imports: [
     BrowserModule,

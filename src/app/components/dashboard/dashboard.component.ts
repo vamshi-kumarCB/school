@@ -12,7 +12,7 @@ export class DashboardComponent {
 logout(){
   if(confirm("are you sure to logout?")==true){
     sessionStorage.removeItem("token");
-    this._router.navigateByUrl("/login");
+    this._router.navigateByUrl("/");
     alert("Logout Successfully");
   }else{
     alert("unable to Logout");
