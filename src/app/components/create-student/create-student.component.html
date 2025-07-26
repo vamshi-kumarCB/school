@@ -5,6 +5,10 @@
       <div class="form-group col-md-6">
         <label>Name</label>
         <input type="text" class="form-control" formControlName="name" />
+        <div *ngIf="studentForm.get('name')?.touched && studentForm.get('name')?.invalid">
+               <p *ngIf="studentForm.get('name')?.errors?.['required']">*Required</p> 
+                
+        </div>
       </div>
       <div class="form-row">
         <label for="">Gender:</label><br />
@@ -26,6 +30,10 @@
           formControlName="gender"
         />
         <label class="form-check-label">Female</label>
+         <div *ngIf="studentForm.get('gender')?.touched && studentForm.get('gender')?.invalid">
+               <p *ngIf="studentForm.get('gender')?.errors?.['required']">*Required</p> 
+        </div>
+        
       </div>
       <div class="form-group col-md-6">
         <label for="inputEmail4">Email</label>
@@ -35,14 +43,24 @@
           id="inputEmail4"
           formControlName="email"
         />
+         <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.invalid">
+               <p *ngIf="studentForm.get('email')?.errors?.['required']">*Required</p> 
+        </div>
       </div>
       <div class="form-group col-md-6">
         <label>Mobile</label>
         <input type="number" class="form-control" formControlName="mobile" />
+         <div *ngIf="studentForm.get('mobile')?.touched && studentForm.get('mobile')?.invalid">
+            <p *ngIf="studentForm.get('mobile')?.errors?.['required']">*Required</p> 
+            <p *ngIf="studentForm.get('mobile')?.errors?.['pattern']">*Mobile Number Should be 10 Digits</p> 
+        </div>
       </div>
       <div class="form-group col-md-6">
         <label>Year of Batch</label>
         <input type="date" class="form-control" formControlName="batch" />
+        <div *ngIf="studentForm.get('batch')?.touched && studentForm.get('batch')?.invalid">
+               <p *ngIf="studentForm.get('batch')?.errors?.['required']">*Required</p> 
+        </div>
       </div>
     </div>
     <div class="address">
@@ -76,6 +94,9 @@
           id="inputDistrict"
           formControlName="district"
         />
+         <div *ngIf="studentForm.get('address.district')?.touched && studentForm.get('address.district')?.invalid">
+               <p *ngIf="studentForm.get('address.district')?.errors?.['required']">*Required</p> 
+        </div>
       </div>
       <div class="form-group col-md-4">
         <label for="inputState">State</label>
@@ -95,6 +116,10 @@
           id="inputZip"
           formControlName="pincode"
         />
+         <div *ngIf="studentForm.get('address.pincode')?.touched && studentForm.get('address.pincode')?.invalid">
+             <p *ngIf="studentForm.get('address.pincode')?.errors?.['required']">*Required</p> 
+             <p *ngIf="studentForm.get('address.pincode')?.errors?.['pattern']">*Pincode Should be 6 Digits</p>
+        </div>
       </div>
     </div>
     <h3>Add Education Qualification</h3>
@@ -130,7 +155,13 @@
               id="inputpercentage"
               formControlName="percentage"
             />
-          </div>
+            </div>
+             <div *ngIf="education.get('percentage')?.touched && education.get('percentage')?.invalid">
+             <p *ngIf="education.get('percentage')?.errors?.['required']">*Required</p> 
+             <p *ngIf="education.get('percentage')?.errors?.['min']">*Percentage Should be min-0</p>
+             <p *ngIf="education.get('percentage')?.errors?.['max']">*Percentage Should be max-100</p>
+        </div>
+          
            <button (click)="delete(i)" class="btn btn-danger">Delete</button>
         </div>
       </div>
@@ -198,26 +229,28 @@
         <label class="form-check-label">Referal</label>
       </div>
       <div class="form-row1">
-        <div *ngIf="studentForm.get('type')?.value==true">
+        <div *ngIf="studentForm.get('type')?.value===true">
         <input
           class="radio"
           type="radio"
           name="direct"
-          formControlName="socialmedia"
+          value="socialmedia"
+          formControlName="subSource"
         />
         <label class="form-check-label">Social Media</label>
         </div>
-        <div *ngIf="studentForm.get('type')?.value==true">
+        <div *ngIf="studentForm.get('type')?.value===true">
         <input
           class="radio"
           type="radio"
           name="direct"
-          formControlName="office"
+          value="office"
+          formControlName="subSource"
         />
         <label class="form-check-label">Office</label>
         </div>
       </div>
-      <div class="form-group col-md-3" *ngIf="studentForm.get('type')?.value==false">
+      <div class="form-group col-md-3" *ngIf="studentForm.get('type')?.value===false">
         <label>Referal Name</label>
         <input
           type="text"
@@ -226,10 +259,6 @@
           formControlName="referralName"
         />
       </div>
-      
-
-
-
 
     <button type="submit" class="btn btn-success" (click)="create()">
       Create Student

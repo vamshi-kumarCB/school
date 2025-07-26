@@ -67,3 +67,7 @@ input[type='radio']:after {
         margin-top: 1%;
         margin-right: 75%;
     }
+
+    p{
+        color: red;
+    }

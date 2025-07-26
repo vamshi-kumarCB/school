@@ -1,0 +1,21 @@
+import { Injectable } from '@angular/core';
+import { CanDeactivate, } from '@angular/router';
+import { Observable } from 'rxjs';
+import { CreateStudentComponent } from 'src/app/components/create-student/create-student.component';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+
+export class CandeactivateGuard implements CanDeactivate<CreateStudentComponent> {
+  canDeactivate(
+    component: CreateStudentComponent,
+   ): Observable<boolean> | Promise<boolean> | boolean {
+      if (component.studentForm.dirty && !component.submitted){
+        return confirm('You have unsaved changes. Do you really want to leave?');
+      }
+      return true;
+  }
+  
+}

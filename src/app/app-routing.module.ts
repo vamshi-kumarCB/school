@@ -5,11 +5,12 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { AuthGuard } from './services/guards/auth.guard';
 import { CreateStudentComponent } from './components/create-student/create-student.component';
 import { AllStudentsComponent } from './components/all-students/all-students.component';
+import { CandeactivateGuard } from './services/guards/candeactivate.guard';
 
 const routes: Routes = [
 {path:'', component:LoginComponent},
 {path:'dashboard', component:DashboardComponent,canActivate:[AuthGuard],children:[
-{path:'create-student', component:CreateStudentComponent},
+{path:'create-student', component:CreateStudentComponent, canDeactivate: [CandeactivateGuard] },
 {path:'all-students', component:AllStudentsComponent},
 ]},
 
