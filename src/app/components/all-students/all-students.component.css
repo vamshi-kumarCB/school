@@ -1,0 +1,14 @@
+.btn-info,.btn-warning{
+    margin-left: 1%;
+    width: 5%;
+    height: 5%;
+}
+
+select{
+    margin-left: 1%;
+    border-radius: 10px;
+}
+input{
+    margin-left: 1%;
+    border-radius: 10px;
+}

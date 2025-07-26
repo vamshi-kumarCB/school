@@ -10,7 +10,6 @@
     <option value="desc">High to Low</option>
 </select>
 <button class="btn btn-info" (click)="sort()">Sort</button>
-
 <select [(ngModel)]="item">
     <option>10</option>
     <option>15</option>
@@ -25,6 +24,8 @@
     <option>4</option>
 </select>
 <button class="btn btn-warning" (click)="pagination()">Go</button>
+
+<input type="text" [(ngModel)]="term" (keyup)="filter()" placeholder="Search">
 
 <table class="table table-dark table-hover">
     <thead>
