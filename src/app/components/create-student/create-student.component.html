@@ -1,5 +1,6 @@
 <div class="parent">
-  <h1>Create Student Details</h1>
+   <h2 *ngIf="id">Edit Student Details</h2>
+        <h2 *ngIf="!id">Create Student Details</h2>
   <form [formGroup]="studentForm">
     <div class="form-row">
       <div class="form-group col-md-6">
@@ -260,8 +261,11 @@
         />
       </div>
 
-    <button type="submit" class="btn btn-success" (click)="create()">
+    <button type="submit" class="btn btn-success" (click)="create()" *ngIf="!id">
       Create Student
+    </button>
+     <button type="submit" class="btn btn-success" (click)="create()" *ngIf="id">
+      Update Student
     </button>
   </form>
 </div>

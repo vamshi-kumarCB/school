@@ -12,6 +12,7 @@ const routes: Routes = [
 {path:'dashboard', component:DashboardComponent,canActivate:[AuthGuard],children:[
 {path:'create-student', component:CreateStudentComponent, canDeactivate: [CandeactivateGuard] },
 {path:'all-students', component:AllStudentsComponent},
+{path:'edit-student/:id', component:CreateStudentComponent},
 ]},
 
 
