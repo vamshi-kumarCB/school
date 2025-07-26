@@ -10,6 +10,22 @@
     <option value="desc">High to Low</option>
 </select>
 <button class="btn btn-info" (click)="sort()">Sort</button>
+
+<select [(ngModel)]="item">
+    <option>10</option>
+    <option>15</option>
+    <option>20</option>
+    <option>25</option>
+</select>
+
+<select [(ngModel)]="page">
+    <option>1</option>
+    <option>2</option>
+    <option>3</option>
+    <option>4</option>
+</select>
+<button class="btn btn-warning" (click)="pagination()">Go</button>
+
 <table class="table table-dark table-hover">
     <thead>
         <tr>

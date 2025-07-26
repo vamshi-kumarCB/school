@@ -41,6 +41,20 @@ export class AllStudentsComponent {
           )
 
    }
+
+   item:any='';
+   page:any='';
+
+   pagination(){
+        this.studentService.getpagination(this.item,this.page).subscribe(
+          (data:any)=>{
+            this.students=data;
+          },(error:any)=>{
+            alert("Internal Server Error");
+          }
+        )
+
+   }
    
 
 }

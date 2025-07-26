@@ -21,4 +21,8 @@ export class StudentService {
   getsort(column:string,order:string):Observable<any>{
     return this._httpClient.get("https://62b9299dff109cd1dc8ca34f.mockapi.io/students?sortBy="+column+"&order="+order);
   }
+
+  getpagination(item:any,page:any):Observable<any>{
+      return this._httpClient.get("https://62b9299dff109cd1dc8ca34f.mockapi.io/students?limit="+item+"&page="+page);
+  }
 }
