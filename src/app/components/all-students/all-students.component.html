@@ -1,1 +1,42 @@
-<p>all-students works!</p>
+<h1>Students Details</h1>
+<select [(ngModel)]="column">
+    <option value="name">Name</option>
+    <option value="mobile">Mobile</option>
+    <option value="email">Email</option>
+    <option value="package">Package</option>
+</select>
+<select [(ngModel)]="order">
+    <option value="asc">Low to High</option>
+    <option value="desc">High to Low</option>
+</select>
+<button class="btn btn-info" (click)="sort()">Sort</button>
+<table class="table table-dark table-hover">
+    <thead>
+        <tr>
+            <th>SNo</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>State</th>
+            <th>Batch</th>
+            <th>Company</th>
+            <th>Package</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let student of students,let i=index">
+            <td>{{i+1}}</td>
+            <td>{{student.name}}</td>
+            <td>{{student.mobile}}</td>
+            <td>{{student.email}}</td>
+            <td>{{student.gender}}</td>
+            <td>{{student.address.state}}</td>
+            <td>{{student.batch}}</td>
+            <td>{{student.company.name}}</td>
+            <td>{{student.company.package}}</td>
+            <td><button class="btn btn-primary">Edit</button></td>
+        </tr>
+    </tbody>
+</table>

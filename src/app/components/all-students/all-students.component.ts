@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { StudentService } from 'src/app/services/student.service';
 
 @Component({
   selector: 'app-all-students',
@@ -6,5 +7,40 @@ import { Component } from '@angular/core';
   styleUrls: ['./all-students.component.css']
 })
 export class AllStudentsComponent {
+
+  students:any[]=[];
+
+  constructor(private studentService:StudentService){
+        this.loadStudent();
+
+  }
+
+   loadStudent(){
+    this.studentService.getStudents().subscribe(
+      (data:any)=>{
+        console.log(data);
+        this.students=data;
+      },(error:any)=>{
+              alert("internal server error")
+      }
+    )
+   }
+
+   column:string="";
+   order:string="";
+
+   sort(){
+    console.log(this.column,this.order);
+          this.studentService.getsort(this.column,this.order).subscribe(
+            (data:any)=>{
+              this.students=data;
+              console.log(this.students);
+            },(error:any)=>{
+              alert("Internal Server Error");
+            }
+          )
+
+   }
+   
 
 }
