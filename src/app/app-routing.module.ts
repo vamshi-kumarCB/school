@@ -6,6 +6,7 @@ import { AuthGuard } from './services/guards/auth.guard';
 import { CreateStudentComponent } from './components/create-student/create-student.component';
 import { AllStudentsComponent } from './components/all-students/all-students.component';
 import { CandeactivateGuard } from './services/guards/candeactivate.guard';
+import { ViewStudentDetailsComponent } from './components/view-student-details/view-student-details.component';
 
 const routes: Routes = [
 {path:'', component:LoginComponent},
@@ -13,6 +14,7 @@ const routes: Routes = [
 {path:'create-student', component:CreateStudentComponent, canDeactivate: [CandeactivateGuard] },
 {path:'all-students', component:AllStudentsComponent},
 {path:'edit-student/:id', component:CreateStudentComponent},
+{path:'view-student-details/:id', component:ViewStudentDetailsComponent}
 ]},
 
 

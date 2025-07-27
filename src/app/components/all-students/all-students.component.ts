@@ -66,6 +66,23 @@ export class AllStudentsComponent {
       }
     )
    }
+
+   
+   delete(id:any){
+    if(confirm("Are you sure to Delete")==true){
+      this.studentService.deletestudent(id).subscribe(
+        (data:any)=>{
+          alert("Record Deleted Successfully!");
+          this.loadStudent();
+        },(error:any)=>{
+          alert("Internal Server Error");
+        }
+      )
+    }else{
+      alert("You have Cancelled");
+    }
+
+   }
    
 
 }
