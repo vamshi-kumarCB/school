@@ -1,0 +1,10 @@
+.parent{
+    width: 500px;
+    height: 500px;
+    margin-left: 18%;
+    margin-top: 10%;
+}
+
+table{
+    border: 5px solid white;
+}

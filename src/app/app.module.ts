@@ -10,6 +10,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { TokenInterceptor } from './services/interceptors/token.interceptor';
 import { CreateStudentComponent } from './components/create-student/create-student.component';
 import { AllStudentsComponent } from './components/all-students/all-students.component';
+import { ViewStudentDetailsComponent } from './components/view-student-details/view-student-details.component';
 
 
 @NgModule({
@@ -18,7 +19,8 @@ import { AllStudentsComponent } from './components/all-students/all-students.com
     LoginComponent,
     DashboardComponent,
     CreateStudentComponent,
-    AllStudentsComponent 
+    AllStudentsComponent,
+    ViewStudentDetailsComponent 
   ],
   imports: [
     BrowserModule,

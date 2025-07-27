@@ -37,4 +37,9 @@ export class StudentService {
   updatestudent(id:any,data:any):Observable<any>{
     return this._httpClient.put("https://62b9299dff109cd1dc8ca34f.mockapi.io/students/"+id,data);
   }
+  
+  deletestudent(id:any){
+    return this._httpClient.delete("https://62b9299dff109cd1dc8ca34f.mockapi.io/students/"+id);
+
+  }
 }

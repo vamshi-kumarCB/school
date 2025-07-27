@@ -1,59 +1,79 @@
 <h1>Students Details</h1>
 <select [(ngModel)]="column">
-    <option value="name">Name</option>
-    <option value="mobile">Mobile</option>
-    <option value="email">Email</option>
-    <option value="package">Package</option>
+  <option value="name">Name</option>
+  <option value="mobile">Mobile</option>
+  <option value="email">Email</option>
+  <option value="package">Package</option>
 </select>
 <select [(ngModel)]="order">
-    <option value="asc">Low to High</option>
-    <option value="desc">High to Low</option>
+  <option value="asc">Low to High</option>
+  <option value="desc">High to Low</option>
 </select>
 <button class="btn btn-info" (click)="sort()">Sort</button>
 <select [(ngModel)]="item">
-    <option>10</option>
-    <option>15</option>
-    <option>20</option>
-    <option>25</option>
+  <option>10</option>
+  <option>15</option>
+  <option>20</option>
+  <option>25</option>
 </select>
 
 <select [(ngModel)]="page">
-    <option>1</option>
-    <option>2</option>
-    <option>3</option>
-    <option>4</option>
+  <option>1</option>
+  <option>2</option>
+  <option>3</option>
+  <option>4</option>
 </select>
 <button class="btn btn-warning" (click)="pagination()">Go</button>
 
-<input type="text" [(ngModel)]="term" (keyup)="filter()" placeholder="Search">
+<input type="text" [(ngModel)]="term" (keyup)="filter()" placeholder="Search" />
 
 <table class="table table-dark table-hover">
-    <thead>
-        <tr>
-            <th>SNo</th>
-            <th>Name</th>
-            <th>Mobile</th>
-            <th>Email</th>
-            <th>Gender</th>
-            <th>State</th>
-            <th>Batch</th>
-            <th>Company</th>
-            <th>Package</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr *ngFor="let student of students,let i=index">
-            <td>{{i+1}}</td>
-            <td>{{student.name}}</td>
-            <td>{{student.mobile}}</td>
-            <td>{{student.email}}</td>
-            <td>{{student.gender}}</td>
-            <td>{{student.address.state}}</td>
-            <td>{{student.batch}}</td>
-            <td>{{student.company.name}}</td>
-            <td>{{student.company.package}}</td>
-            <td><button class="btn btn-success" routerLink="/dashboard/edit-student/{{student.id}}">Edit</button></td>
-        </tr>
-    </tbody>
+  <thead>
+    <tr>
+      <th>SNo</th>
+      <th>Name</th>
+      <th>Mobile</th>
+      <th>Email</th>
+      <th>Gender</th>
+      <th>State</th>
+      <th>Batch</th>
+      <th>Company</th>
+      <th>Package</th>
+      <th colspan="3">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let student of students; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.mobile }}</td>
+      <td>{{ student.email }}</td>
+      <td>{{ student.gender }}</td>
+      <td>{{ student.address.state }}</td>
+      <td>{{ student.batch }}</td>
+      <td>{{ student.company.name }}</td>
+      <td>{{ student.company.package }}</td>
+      <td>
+        <button
+          class="btn btn-success"
+          routerLink="/dashboard/edit-student/{{ student.id }}"
+        >
+          Edit
+        </button>
+      </td>
+      <td>
+        <button class="btn btn-danger" (click)="delete(student.id)">
+          Delete
+        </button>
+      </td>
+      <td>
+        <button
+          class="btn btn-info"
+          routerLink="/dashboard/view-student-details/{{ student.id }}"
+        >
+          View
+        </button>
+      </td>
+    </tr>
+  </tbody>
 </table>
