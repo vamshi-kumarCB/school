@@ -13,12 +13,13 @@ export class CandeactivateGuard implements CanDeactivate<CreateStudentComponent>
   canDeactivate(
     component: CreateStudentComponent,
    ): Observable<boolean> | Promise<boolean> | boolean {
-      if (component.studentForm.dirty && !component.submitted){
-        return confirm('You have unsaved changes. Do you really want to leave?');
-
-      }
-      this.router.navigateByUrl("/dashboard/all-students");
+      if (component.studentForm.touched && !component.submitted){
+        const confirmLeave = confirm('You have unsaved changes. Do you really want to leave?');
+       return confirmLeave;
+    }else{
+        
       return true;
-  }
+      }
+    }
   
 }
