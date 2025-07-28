@@ -9,14 +9,15 @@
   <option value="asc">Low to High</option>
   <option value="desc">High to Low</option>
 </select>
-<button class="btn btn-info" (click)="sort()">Sort</button>
+<button class="btn btn-info sortButton" (click)="sort()">Sort</button>
+<label>Items</label>
 <select [(ngModel)]="item">
   <option>10</option>
   <option>15</option>
   <option>20</option>
   <option>25</option>
 </select>
-
+<label>Pages</label>
 <select [(ngModel)]="page">
   <option>1</option>
   <option>2</option>
@@ -27,7 +28,7 @@
 
 <input type="text" [(ngModel)]="term" (keyup)="filter()" placeholder="Search" />
 
-<table class="table table-dark table-hover">
+<table class="table table-hover">
   <thead>
     <tr>
       <th>SNo</th>
@@ -39,11 +40,12 @@
       <th>Batch</th>
       <th>Company</th>
       <th>Package</th>
+      <!-- <th>Percentage</th> -->
       <th colspan="3">Actions</th>
     </tr>
   </thead>
-  <tbody>
-    <tr *ngFor="let student of students; let i = index">
+  <tbody >
+    <tr *ngFor="let student of students; let i = index" > 
       <td>{{ i + 1 }}</td>
       <td>{{ student.name }}</td>
       <td>{{ student.mobile }}</td>
@@ -52,7 +54,12 @@
       <td>{{ student.address.state }}</td>
       <td>{{ student.batch }}</td>
       <td>{{ student.company.name }}</td>
-      <td>{{ student.company.package }}</td>
+      <td>{{ student.company.package |lPA}}</td>
+      <!-- <td>
+        <div *ngFor="let edu of student.education">
+            {{edu.percentage}}
+        </div>
+      </td> -->
       <td>
         <button
           class="btn btn-success"

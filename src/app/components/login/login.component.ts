@@ -24,7 +24,7 @@ export class LoginComponent {
       this.authService.doLogin(this.loginForm.value).subscribe(
         (data)=>{
           alert("Login sucessfully😊😊");
-          this.router.navigateByUrl("/dashboard");
+          this.router.navigateByUrl("/dashboard/all-students");
           sessionStorage.setItem("token",data.token);
          
          

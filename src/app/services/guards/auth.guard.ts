@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate {
       }
       else{
         alert("You need to login to see this page!");
-        this._router.navigateByUrl("/login");
+        this._router.navigateByUrl("/");
         return false;
 
       }
