@@ -11,6 +11,8 @@ import { TokenInterceptor } from './services/interceptors/token.interceptor';
 import { CreateStudentComponent } from './components/create-student/create-student.component';
 import { AllStudentsComponent } from './components/all-students/all-students.component';
 import { ViewStudentDetailsComponent } from './components/view-student-details/view-student-details.component';
+import { LPAPipe } from './lpa.pipe';
+import { ErrorPageComponent } from './components/error-page/error-page.component';
 
 
 @NgModule({
@@ -20,7 +22,9 @@ import { ViewStudentDetailsComponent } from './components/view-student-details/v
     DashboardComponent,
     CreateStudentComponent,
     AllStudentsComponent,
-    ViewStudentDetailsComponent 
+    ViewStudentDetailsComponent,
+    LPAPipe,
+    ErrorPageComponent 
   ],
   imports: [
     BrowserModule,
