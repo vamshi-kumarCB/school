@@ -33,7 +33,7 @@ export class StudentService {
   }
 
   getsearch(term:any):Observable<any>{
-    return this._httpClient.get(+this.apiURL+"?filter="+term);
+    return this._httpClient.get(this.apiURL+"?filter="+term);
   }
 
   updatestudent(id:any,data:any):Observable<any>{

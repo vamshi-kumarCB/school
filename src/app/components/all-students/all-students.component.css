@@ -10,4 +10,12 @@ input{
     margin-left: 1%;
     border-radius: 10px;
 }
+.loading{
+    width: 80%;
+    height: 100%;
+    position: absolute;
+    opacity: 0.8;
+    z-index: 3;
+
+}
 

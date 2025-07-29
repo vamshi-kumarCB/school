@@ -1,27 +1,128 @@
+<div *ngIf="loading" class="loading">
+  <div class="card">
+    <app-loading></app-loading>
+  </div>
+</div>
 <div class="parent">
-<h1>Student Details</h1>
-<table class="table table-primary">
-    <thead>
+  <div class="Personal">
+    <h4>Personal Details</h4>
+    <table class="table table-primary">
+      <thead>
         <tr>
-            <th>Name :</th>
-            <td>{{studentDetails?.name}}</td>
-        </tr>  
-        <tr>
-             <th>Email :</th>
-             <td>{{studentDetails.email}}</td>
+          <th>Name :</th>
+          <td>{{ studentDetails?.name }}</td>
         </tr>
         <tr>
-            <th>State :</th>
-            <td>{{studentDetails.address?.district}}</td>
+          <th>Email :</th>
+          <td>{{ studentDetails.email }}</td>
         </tr>
         <tr>
-             <th>Company :</th>
-             <td>{{studentDetails.company.name}}</td>
+          <th>Mobile :</th>
+          <td>{{ studentDetails.mobile }}</td>
         </tr>
         <tr>
-             <th>Referal :</th>
-             <td>{{studentDetails.company.package}}</td>
+          <th>Gender :</th>
+          <td>{{ studentDetails.gender }}</td>
         </tr>
-    </thead>
-</table>
+        <tr>
+          <th>Batch :</th>
+          <td>{{ studentDetails.batch }}</td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+
+  <div class="address">
+    <h4>Address</h4>
+    <table class="table table-primary">
+      <thead>
+        <tr>
+          <th>City :</th>
+          <td>{{ studentDetails?.address.city }}</td>
+        </tr>
+        <tr>
+          <th>Mandal :</th>
+          <td>{{ studentDetails.address.mandal }}</td>
+        </tr>
+        <tr>
+          <th>District :</th>
+          <td>{{ studentDetails.address.district }}</td>
+        </tr>
+        <tr>
+          <th>State :</th>
+          <td>{{ studentDetails.address.state }}</td>
+        </tr>
+        <tr>
+          <th>Pincode :</th>
+          <td>{{ studentDetails.address.pincode }}</td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <div class="education">
+    <h4>Education</h4>
+    <table class="table table-primary">
+      <thead>
+        <tr>
+          <th>Qualification</th>
+          <th>Year</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let edu of studentDetails.education">
+          <td>{{ edu.qualification }}</td>
+          <td>{{ edu.year }}</td>
+          <td>{{ edu.percentage | percentage }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="company">
+    <h4>Company</h4>
+    <table class="table table-primary">
+      <thead>
+        <tr>
+          <th>Name :</th>
+          <td>{{ studentDetails?.company.name }}</td>
+        </tr>
+        <tr>
+          <th>Location :</th>
+          <td>{{ studentDetails.company.location }}</td>
+        </tr>
+        <tr>
+          <th>Package :</th>
+          <td>{{ studentDetails.company.package }}</td>
+        </tr>
+        <tr>
+          <th>Offer Date :</th>
+          <td>{{ studentDetails.company.offerDate }}</td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+
+  <div class="source">
+    <h4>Source</h4>
+    <table class="table table-primary">
+      <thead>
+        <tr>
+          <th>Source Type :</th>
+          <td>{{ studentDetails.sourceType }}</td>
+        </tr>
+
+        <tr *ngIf="studentDetails.sourceType === 'direct'">
+          <th>Source From :</th>
+          <td>{{ studentDetails.sourceFrom }}</td>
+        </tr>
+
+        <tr *ngIf="studentDetails.sourceType === 'referal'">
+          <th>Referral Name:</th>
+          <td>{{ studentDetails.referralName }}</td>
+        </tr>
+      </thead>
+    </table>
+  </div>
 </div>

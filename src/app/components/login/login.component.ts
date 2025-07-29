@@ -20,14 +20,14 @@ export class LoginComponent {
 
     });
 
+    loading: boolean=false;
     login(){
+      this.loading=true;
       this.authService.doLogin(this.loginForm.value).subscribe(
         (data)=>{
-          alert("Login sucessfully😊😊");
+          this.loading=false;
           this.router.navigateByUrl("/dashboard/all-students");
           sessionStorage.setItem("token",data.token);
-         
-         
 
         },(error:any)=>{
           alert("Internal Server Error")

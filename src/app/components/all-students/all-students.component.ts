@@ -7,6 +7,7 @@ import { StudentService } from 'src/app/services/student.service';
   styleUrls: ['./all-students.component.css']
 })
 export class AllStudentsComponent {
+  loading:boolean=false;
 
   students:any[]=[];
 
@@ -16,9 +17,11 @@ export class AllStudentsComponent {
   }
 
    loadStudent(){
+    this.loading=true;
     this.studentService.getStudents().subscribe(
       (data:any)=>{
         console.log(data);
+        this.loading=false;
         this.students=data;
       },(error:any)=>{
               alert("internal server error")
@@ -31,8 +34,10 @@ export class AllStudentsComponent {
 
    sort(){
     console.log(this.column,this.order);
+    this.loading=true;
           this.studentService.getsort(this.column,this.order).subscribe(
             (data:any)=>{
+              this.loading=false;
               this.students=data;
               console.log(this.students);
             },(error:any)=>{
@@ -46,8 +51,10 @@ export class AllStudentsComponent {
    page:any;
 
    pagination(){
+    this.loading=true;
         this.studentService.getpagination(this.item,this.page).subscribe(
           (data:any)=>{
+            this.loading=false;
             this.students=data;
           },(error:any)=>{
             alert("Internal Server Error");
@@ -58,8 +65,10 @@ export class AllStudentsComponent {
    term:any;
 
    filter(){
+    this.loading=true;
     this.studentService.getsearch(this.term).subscribe(
       (data:any)=>{
+        this.loading=false;
         this.students=data;
       },(error:any)=>{
         alert("Internal Server Error");

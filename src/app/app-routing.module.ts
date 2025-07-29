@@ -8,6 +8,7 @@ import { AllStudentsComponent } from './components/all-students/all-students.com
 import { CandeactivateGuard } from './services/guards/candeactivate.guard';
 import { ViewStudentDetailsComponent } from './components/view-student-details/view-student-details.component';
 import { ErrorPageComponent } from './components/error-page/error-page.component';
+import { LoadingComponent } from './components/loading/loading.component';
 
 const routes: Routes = [
 {path:'', component:LoginComponent},
@@ -17,6 +18,7 @@ const routes: Routes = [
 {path:'edit-student/:id', component:CreateStudentComponent},
 {path:'view-student-details/:id', component:ViewStudentDetailsComponent}
 ]},
+{path:'loading', component:LoadingComponent},
 
 {path:'**', component:ErrorPageComponent},
 

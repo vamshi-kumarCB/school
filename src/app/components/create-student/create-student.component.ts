@@ -36,26 +36,26 @@ export class CreateStudentComponent{
       package: new FormControl(),
       offerDate: new FormControl(),
     }),
-    type:new FormControl(),
-    subSource: new FormControl(),
+    sourceType:new FormControl(),
+    sourceFrom: new FormControl(),
   });
-
-
 
   //add education
    get educationFormArray(){
     return this.studentForm.get('education') as FormArray;
    }
+
    addEducation(){
     this.educationFormArray.push(
       new FormGroup({
         qualification: new FormControl(),
         year: new FormControl(),
-        percentage:new FormControl('',[Validators.required, Validators.min(0), Validators.max(100),
-]),
+        percentage:new FormControl('',[Validators.required, Validators.min(0), Validators.max(100), 
+      ]),
+       
       }),
+      
     )
-
    }
 
    //delete the add education
@@ -83,10 +83,10 @@ export class CreateStudentComponent{
   }
 
   ngOnInit(){
-           this.studentForm.get('type')?.valueChanges.subscribe(
+           this.studentForm.get('sourceType')?.valueChanges.subscribe(
       (data:any)=>{
         console.log(data);
-        if(data==true){
+        if(data=='direct'){
           this.studentForm.addControl('direct',new FormControl);
           this.studentForm.removeControl('referralName');
 
@@ -96,7 +96,7 @@ export class CreateStudentComponent{
         }
       }
     );
-          if (this.studentForm.get('type')?.value === true) {
+          if (this.studentForm.get('sourceType')?.value === 'direct') {
          this.studentForm.addControl('direct', new FormControl());
          } else {
          this.studentForm.addControl('referralName', new FormControl());
@@ -107,11 +107,11 @@ export class CreateStudentComponent{
 
   create(){
 
-    //   if (this.studentForm.invalid) {
-    //   this.studentForm.markAllAsTouched();
-    //   return;
-    // }
-    // this.submitted = true;
+    if (this.studentForm.invalid) {
+      this.studentForm.markAllAsTouched();
+      return;
+    }
+    this.submitted = true;
 
     //Update
     if(this.id){
@@ -129,6 +129,7 @@ export class CreateStudentComponent{
     this.studentService.createstudent(this.studentForm.value).subscribe(
       (data:any)=>{
         alert("Student Record Created Successfully");
+        this.router.navigateByUrl('/dashboard/all-students');
       },
       (error:any)=>{
         alert("Internal server error");

@@ -1,3 +1,9 @@
+<div *ngIf="loading" class="loading">
+  <div class="card">
+    <app-loading></app-loading>
+  </div>
+</div>
+
 <h1>Students Details</h1>
 <select [(ngModel)]="column">
   <option value="name">Name</option>
@@ -40,12 +46,11 @@
       <th>Batch</th>
       <th>Company</th>
       <th>Package</th>
-      <!-- <th>Percentage</th> -->
       <th colspan="3">Actions</th>
     </tr>
   </thead>
-  <tbody >
-    <tr *ngFor="let student of students; let i = index" > 
+  <tbody>
+    <tr *ngFor="let student of students; let i = index">
       <td>{{ i + 1 }}</td>
       <td>{{ student.name }}</td>
       <td>{{ student.mobile }}</td>
@@ -54,12 +59,7 @@
       <td>{{ student.address.state }}</td>
       <td>{{ student.batch }}</td>
       <td>{{ student.company.name }}</td>
-      <td>{{ student.company.package |lPA}}</td>
-      <!-- <td>
-        <div *ngFor="let edu of student.education">
-            {{edu.percentage}}
-        </div>
-      </td> -->
+      <td>{{ student.company.package | lPA }}</td>
       <td>
         <button
           class="btn btn-success"

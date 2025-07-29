@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanDeactivate, Router, } from '@angular/router';
+import { CanDeactivate, } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CreateStudentComponent } from 'src/app/components/create-student/create-student.component';
 
@@ -9,7 +9,6 @@ import { CreateStudentComponent } from 'src/app/components/create-student/create
 })
 
 export class CandeactivateGuard implements CanDeactivate<CreateStudentComponent> {
-  constructor(private router:Router){}
   canDeactivate(
     component: CreateStudentComponent,
    ): Observable<boolean> | Promise<boolean> | boolean {
