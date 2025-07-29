@@ -1,5 +1,10 @@
 
 <div class="parent flex-center">
+  <div *ngIf="loading" class="loading">
+    <div  class="card">  
+      <app-loading></app-loading>
+    </div>
+    </div>
 
   <div class="login-container ">
     <h3> Login</h3>
@@ -16,7 +21,10 @@
   <div class="flex-center">
     <button type="submit" class="btn btn-light" (click)="login()">Login</button>
   </div>
+
+
 </form>
+    
 
   </div>
 </div>

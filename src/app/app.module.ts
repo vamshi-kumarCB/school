@@ -13,6 +13,8 @@ import { AllStudentsComponent } from './components/all-students/all-students.com
 import { ViewStudentDetailsComponent } from './components/view-student-details/view-student-details.component';
 import { LPAPipe } from './lpa.pipe';
 import { ErrorPageComponent } from './components/error-page/error-page.component';
+import { PercentagePipe } from './percentage.pipe';
+import { LoadingComponent } from './components/loading/loading.component';
 
 
 @NgModule({
@@ -24,7 +26,9 @@ import { ErrorPageComponent } from './components/error-page/error-page.component
     AllStudentsComponent,
     ViewStudentDetailsComponent,
     LPAPipe,
-    ErrorPageComponent 
+    ErrorPageComponent,
+    PercentagePipe,
+    LoadingComponent 
   ],
   imports: [
     BrowserModule,

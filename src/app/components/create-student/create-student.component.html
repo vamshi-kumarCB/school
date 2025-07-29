@@ -172,7 +172,7 @@
       </div>
     </div>
     <h3>Add Education Qualification</h3>
-    <button class="btn btn-info" (click)="addEducation()">Add Education</button
+    <button class="btn btn-info" (click)="addEducation()" *ngIf="educationFormArray.length === 0">Add Education</button
     ><br />
     <div formArrayName="education">
       <div *ngFor="let education of educationFormArray.controls; let i = index">
@@ -223,6 +223,9 @@
           </div>
 
           <button (click)="delete(i)" class="btn btn-danger">Delete</button>
+          
+          <button class="btn btn-info" (click)="addEducation()" *ngIf="educationFormArray.length==i+1">Add Education</button>
+          
         </div>
       </div>
     </div>
@@ -273,45 +276,45 @@
       <input
         class="radio"
         type="radio"
-        name="type"
-        [value]="true"
-        formControlName="type"
+        name="sourceType"
+        value="direct"
+        formControlName="sourceType"
       />
       <label class="form-check-label">Direct</label>
       <input
         class="radio"
         type="radio"
-        name="type"
-        [value]="false"
-        formControlName="type"
+        name="sourceType"
+        value="referal"
+        formControlName="sourceType"
       />
       <label class="form-check-label">Referal</label>
     </div>
     <div class="form-row1">
-      <div *ngIf="studentForm.get('type')?.value === true">
+      <div *ngIf="studentForm.get('sourceType')?.value === 'direct'">
         <input
           class="radio"
           type="radio"
-          name="direct"
+          name="sourceFrom"
           value="socialmedia"
-          formControlName="subSource"
+          formControlName="sourceFrom"
         />
         <label class="form-check-label">Social Media</label>
       </div>
-      <div *ngIf="studentForm.get('type')?.value === true">
+      <div *ngIf="studentForm.get('sourceType')?.value === 'direct'">
         <input
           class="radio"
           type="radio"
-          name="direct"
+          name="sourceFrom"
           value="office"
-          formControlName="subSource"
+          formControlName="sourceFrom"
         />
         <label class="form-check-label">Office</label>
       </div>
     </div>
     <div
       class="form-group col-md-3"
-      *ngIf="studentForm.get('type')?.value === false"
+      *ngIf="studentForm.get('sourceType')?.value === 'referal'"
     >
       <label>Referal Name</label>
       <input
@@ -322,14 +325,9 @@
       />
     </div>
 
-    <button
-      type="submit"
-      class="btn btn-success"
-      (click)="create()"
-      *ngIf="!id"
-    >
+    <button type="submit" class="btn btn-success" (click)="create()" *ngIf="!id">
       Create Student
-    </button>
+    </button><br>
     <button type="submit" class="btn btn-success" (click)="create()" *ngIf="id">
       Update Student
     </button>
