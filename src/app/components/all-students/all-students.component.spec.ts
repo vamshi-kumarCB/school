@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { AllStudentsComponent } from './all-students.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { StudentService } from 'src/app/services/student.service';
+import { FormsModule } from '@angular/forms';
 
 describe('AllStudentsComponent', () => {
   let component: AllStudentsComponent;
@@ -8,7 +10,10 @@ describe('AllStudentsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AllStudentsComponent ]
+      declarations: [ AllStudentsComponent ],
+      imports: [FormsModule,HttpClientTestingModule],
+    
+      providers: [StudentService]  
     })
     .compileComponents();
 
