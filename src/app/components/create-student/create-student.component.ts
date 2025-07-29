@@ -107,11 +107,11 @@ export class CreateStudentComponent{
 
   create(){
 
-      if (this.studentForm.invalid) {
-      this.studentForm.markAllAsTouched();
-      return;
-    }
-    this.submitted = true;
+    //   if (this.studentForm.invalid) {
+    //   this.studentForm.markAllAsTouched();
+    //   return;
+    // }
+    // this.submitted = true;
 
     //Update
     if(this.id){
